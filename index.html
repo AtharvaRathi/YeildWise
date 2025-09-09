@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriAI - Smart Farming for Indian Farmers</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="AI-powered crop yield prediction and farming optimization platform for Indian farmers">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🌾 AgriAI</h2>
+            </div>
+            <div class="nav-menu">
+                <select id="languageSelector" class="form-control language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="bn">বাংলা</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="mr">मराठी</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                </select>
+                <button class="btn btn--outline" id="loginBtn" data-translate="login">Login</button>
+                <button class="btn btn--primary voice-btn" id="voiceBtn" title="Voice Commands">🎤</button>
+                <button class="btn btn--secondary" id="aiChatBtn" title="AI Assistant">🤖</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="app">
+        <!-- Homepage Section -->
+        <section id="homepage" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 data-translate="hero-title">Smart AI-Powered Farming for Better Yields</h1>
+                    <p data-translate="hero-subtitle">Increase your crop productivity by 10% or more with advanced ML models, disease detection, market intelligence, and expert recommendations tailored for Indian agriculture.</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">99.55%</span>
+                            <span class="stat-label" data-translate="powered-by-ml">ML Model Accuracy</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Advanced Models</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Indian Languages</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--large" id="getStartedBtn" data-translate="get-started">Get Started</button>
+                        <button class="btn btn--outline btn--large" data-translate="learn-more">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="hero-features">
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🌤️</div>
+                            <h3 data-translate="weather-prediction">Weather Prediction</h3>
+                            <p data-translate="weather-desc">Real-time weather forecasts and alerts</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🤖</div>
+                            <h3 data-translate="ai-insights">AI Insights</h3>
+                            <p data-translate="ai-desc">Smart crop yield predictions with confidence intervals</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔬</div>
+                            <h3 data-translate="disease-detection">Disease Detection</h3>
+                            <p data-translate="disease-desc">Image-based plant disease identification</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📈</div>
+                            <h3 data-translate="market-intelligence">Market Intelligence</h3>
+                            <p data-translate="market-desc">Real-time price monitoring and forecasts</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">👥</div>
+                            <h3 data-translate="community">Community</h3>
+                            <p data-translate="community-desc">Connect with fellow farmers and experts</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💰</div>
+                            <h3 data-translate="financial-tools">Financial Tools</h3>
+                            <p data-translate="financial-desc">Track costs and maximize profits</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Selection Section -->
+        <section id="location-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-translate="select-location">Select Your Farm Location</h2>
+                    <p data-translate="click-location">📍 Click on the map to select your farm location</p>
+                </div>
+                
+                <div class="location-content">
+                    <div class="location-map">
+                        <div class="map-placeholder">
+                            <div class="map-info">
+                                <h3>Interactive Map</h3>
+                                <p>🗺️ Map will load here with Google Maps API</p>
+                                <div class="mock-map">
+                                    <div class="map-marker" id="selectedMarker" style="display: none;">📍</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="location-search">
+                            <input type="text" class="form-control" id="locationSearch" 
+                                   placeholder="Search by PIN code, district, or state" data-translate="search-location">
+                            <button class="btn btn--primary" id="searchLocationBtn" data-translate="search">Search</button>
+                        </div>
+                    </div>
+                    
+                    <div class="location-info">
+                        <div class="info-card">
+                            <h3 data-translate="selected-location">Selected Location</h3>
+                            <div id="locationDetails">
+                                <p data-translate="no-location">No location selected</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3 data-translate="weather-preview">Weather Preview</h3>
+                            <div class="weather-grid" id="weatherPreview">
+                                <div class="weather-item">
+                                    <span data-translate="temperature">Temperature</span>
+                                    <span class="weather-value">32°C</span>
+                                </div>
+                                <div class="weather-item">
+                                    <span data-translate="humidity">Humidity</span>
+                                    <span class="weather-value">78%</span>
+                                </div>
+                                <div class="weather-item">
+                                    <span data-translate="rainfall">Rainfall</span>
+                                    <span class="weather-value">1200mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3 data-translate="soil-recommendation">Recommended Soil Type</h3>
+                            <div id="soilRecommendation">
+                                <p>Alluvial soil - High fertility, good water retention</p>
+                                <p>Suitable for: Rice, Wheat, Sugarcane</p>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn--primary btn--large" id="confirmLocationBtn" 
+                                data-translate="confirm-location">Confirm Location</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crop Prediction Section -->
+        <section id="prediction-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-translate="crop-prediction">Advanced Crop Yield Prediction</h2>
+                    <p>Select ML model and input parameters for accurate yield forecasting</p>
+                </div>
+                
+                <div class="prediction-content">
+                    <div class="prediction-form">
+                        <div class="form-section">
+                            <h3>Basic Parameters</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-translate="crop-type">Crop Type</label>
+                                    <select class="form-control" id="cropType">
+                                        <option value="rice">Rice (चावल)</option>
+                                        <option value="wheat">Wheat (गेहूं)</option>
+                                        <option value="cotton">Cotton (कपास)</option>
+                                        <option value="sugarcane">Sugarcane (गन्ना)</option>
+                                        <option value="maize">Maize (मक्का)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label data-translate="farm-area">Farm Area (in hectares)</label>
+                                    <input type="number" class="form-control" id="farmArea" 
+                                           placeholder="5.0" min="0.1" max="1000" step="0.1">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label data-translate="season">Season</label>
+                                    <select class="form-control" id="season">
+                                        <option value="kharif">Kharif (June-October)</option>
+                                        <option value="rabi">Rabi (November-April)</option>
+                                        <option value="zaid">Zaid (April-June)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label data-translate="previous-yield">Previous Yield (quintal/hectare)</label>
+                                    <input type="number" class="form-control" id="previousYield" 
+                                           placeholder="40" min="0" max="200">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 data-translate="advanced-parameters">Advanced Parameters</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-translate="select-ml-model">Select ML Model</label>
+                                    <select class="form-control" id="mlModel">
+                                        <option value="random_forest">Random Forest (99.55% accuracy)</option>
+                                        <option value="catboost">CatBoost (99.123% accuracy)</option>
+                                        <option value="grnn">GRNN (97.0% accuracy)</option>
+                                        <option value="xgboost">XGBoost (95.5% accuracy)</option>
+                                        <option value="lightgbm">LightGBM (94.8% accuracy)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Soil pH Level</label>
+                                    <input type="number" class="form-control" id="soilPH" 
+                                           placeholder="6.5" min="3" max="10" step="0.1">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Fertilizer Usage (kg/ha)</label>
+                                    <input type="number" class="form-control" id="fertilizer" 
+                                           placeholder="150" min="0" max="500" step="5">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Pesticide Usage (kg/ha)</label>
+                                    <input type="number" class="form-control" id="pesticide" 
+                                           placeholder="21" value="21" min="0" max="100" step="1">
+                                    <small class="form-hint">Default test value: 21</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 data-translate="soil-parameters">Soil Parameters (Optional)</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Nitrogen (N) mg/kg</label>
+                                    <input type="number" class="form-control" id="nitrogen" 
+                                           placeholder="250" min="0" max="1000">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Phosphorus (P) mg/kg</label>
+                                    <input type="number" class="form-control" id="phosphorus" 
+                                           placeholder="45" min="0" max="200">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Potassium (K) mg/kg</label>
+                                    <input type="number" class="form-control" id="potassium" 
+                                           placeholder="180" min="0" max="500">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Organic Matter (%)</label>
+                                    <input type="number" class="form-control" id="organicMatter" 
+                                           placeholder="3.5" min="0" max="10" step="0.1">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn--primary btn--large" id="predictYieldBtn" data-translate="predict-yield">
+                            Predict Yield & Production
+                        </button>
+                    </div>
+                    
+                    <!-- Prediction Results -->
+                    <div class="prediction-results" id="predictionResults" style="display: none;">
+                        <div class="results-header">
+                            <h3>🎯 Prediction Results</h3>
+                            <div class="model-info" id="selectedModelInfo">
+                                <span class="model-name">Random Forest</span>
+                                <span class="model-accuracy">99.55% Accuracy</span>
+                            </div>
+                        </div>
+                        
+                        <div class="results-grid">
+                            <div class="result-card primary">
+                                <h4>Predicted Yield</h4>
+                                <div class="result-value" id="predictedYield">42.5 quintal/ha</div>
+                                <div class="confidence-range" id="confidenceRange">Confidence Range: 89.2 - 96.8%</div>
+                            </div>
+                            
+                            <div class="result-card secondary">
+                                <h4>Total Production</h4>
+                                <div class="result-value" id="totalProduction">21.25 tons</div>
+                                <div class="production-area">Area: 5.0 hectares</div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Model Performance</h4>
+                                <div class="performance-metrics" id="performanceMetrics">
+                                    <div class="metric">
+                                        <span>R²:</span>
+                                        <span>0.98</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span>RMSE:</span>
+                                        <span>145.2</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span>MAE:</span>
+                                        <span>112.3</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Economic Analysis</h4>
+                                <div class="economic-metrics" id="economicMetrics">
+                                    <div class="metric">
+                                        <span>Expected Revenue:</span>
+                                        <span>₹1,12,500</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span>Input Costs:</span>
+                                        <span>₹45,000</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span>Profit Margin:</span>
+                                        <span>60.0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h4>🌱 AI Recommendations</h4>
+                            <div class="recommendation-grid" id="aiRecommendations">
+                                <div class="recommendation-item">
+                                    <strong>Fertilizer Optimization:</strong>
+                                    <p>Current usage is optimal. Consider organic supplements for soil health.</p>
+                                </div>
+                                <div class="recommendation-item">
+                                    <strong>Pesticide Management:</strong>
+                                    <p>Usage at 21 kg/ha is appropriate. Monitor for pest threshold levels.</p>
+                                </div>
+                                <div class="recommendation-item">
+                                    <strong>Irrigation Schedule:</strong>
+                                    <p>Maintain soil moisture at 70-80% field capacity during critical stages.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="yieldChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disease Detection Section -->
+        <section id="disease-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🔬 Plant Disease Detection</h2>
+                    <p>Upload plant images for AI-powered disease identification and treatment recommendations</p>
+                </div>
+                
+                <div class="disease-content">
+                    <div class="upload-section">
+                        <div class="upload-area" id="imageUploadArea">
+                            <div class="upload-placeholder">
+                                <div class="upload-icon">📷</div>
+                                <h3>Upload Plant Image</h3>
+                                <p>Drag & drop or click to select image</p>
+                                <input type="file" id="plantImage" accept="image/*" style="display: none;">
+                                <button class="btn btn--primary" id="selectImageBtn">Select Image</button>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-selection">
+                            <label>Select Crop Type</label>
+                            <select id="diseaseCropType" class="form-control">
+                                <option value="rice">Rice</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="cotton">Cotton</option>
+                                <option value="tomato">Tomato</option>
+                                <option value="potato">Potato</option>
+                            </select>
+                            
+                            <button class="btn btn--primary btn--large" id="analyzeImageBtn" disabled>
+                                Analyze for Diseases
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="disease-results" id="diseaseResults" style="display: none;">
+                        <div class="analysis-header">
+                            <h3>🎯 Disease Analysis Results</h3>
+                            <div class="analysis-status">
+                                <span class="status-indicator">✅</span>
+                                <span>Analysis Complete</span>
+                            </div>
+                        </div>
+                        
+                        <div class="disease-grid">
+                            <div class="disease-card primary">
+                                <h4>Identified Disease</h4>
+                                <div class="disease-name" id="diseaseName">Blast Disease</div>
+                                <div class="confidence-score" id="diseaseConfidence">Confidence: 89.3%</div>
+                                <div class="severity-level" id="diseaseSeverity">Severity: Medium</div>
+                            </div>
+                            
+                            <div class="disease-card">
+                                <h4>Symptoms</h4>
+                                <div class="symptoms-list" id="diseaseSymptoms">
+                                    <p>• Diamond-shaped lesions on leaves</p>
+                                    <p>• Brown spots with gray centers</p>
+                                    <p>• Leaf blight in severe cases</p>
+                                </div>
+                            </div>
+                            
+                            <div class="disease-card">
+                                <h4>Treatment</h4>
+                                <div class="treatment-info" id="diseaseTreatment">
+                                    <p><strong>Recommended:</strong> Tricyclazole fungicide</p>
+                                    <p><strong>Dosage:</strong> 0.6g/L water</p>
+                                    <p><strong>Frequency:</strong> 2-3 sprays at 15-day intervals</p>
+                                </div>
+                            </div>
+                            
+                            <div class="disease-card">
+                                <h4>Pesticide Adjustment</h4>
+                                <div class="pesticide-adjustment" id="pesticideAdjustment">
+                                    <p><strong>Current Usage:</strong> 21 kg/ha</p>
+                                    <p><strong>Recommended:</strong> Increase to 25 kg/ha</p>
+                                    <p><strong>Type:</strong> Targeted fungicide application</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="prevention-tips">
+                            <h4>🛡️ Prevention Tips</h4>
+                            <div class="tips-grid">
+                                <div class="tip">
+                                    <strong>Crop Rotation:</strong>
+                                    <p>Rotate with non-host crops to break disease cycle</p>
+                                </div>
+                                <div class="tip">
+                                    <strong>Field Hygiene:</strong>
+                                    <p>Remove infected plant debris after harvest</p>
+                                </div>
+                                <div class="tip">
+                                    <strong>Resistant Varieties:</strong>
+                                    <p>Use disease-resistant crop varieties when available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chat Assistant -->
+        <div id="aiChatModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🤖 AI Agricultural Assistant</h3>
+                    <span class="close-modal" id="closeChatModal">&times;</span>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <p>Namaste! I'm your AI agricultural assistant. How can I help you today?</p>
+                                <p>मैं आपका कृषि सहायक हूँ। आज मैं आपकी कैसे मदद कर सकता हूँ?</p>
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Ask about crops, diseases, weather, or farming practices..." 
+                               class="form-control">
+                        <button id="sendChatBtn" class="btn btn--primary">Send</button>
+                        <button id="voiceChatBtn" class="btn btn--secondary" title="Voice Input">🎤</button>
+                    </div>
+                    
+                    <div class="quick-questions">
+                        <h4>Quick Questions:</h4>
+                        <div class="question-buttons">
+                            <button class="question-btn" data-question="Best time to sow rice?">Best time to sow rice?</button>
+                            <button class="question-btn" data-question="How to control pests naturally?">Natural pest control</button>
+                            <button class="question-btn" data-question="Fertilizer recommendation for wheat">Wheat fertilizer advice</button>
+                            <button class="question-btn" data-question="Market price forecast">Price forecast</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Section -->
+        <section id="community-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-translate="community">Farmer Community</h2>
+                    <p>Connect, share knowledge, and get expert advice</p>
+                </div>
+                
+                <div class="community-content">
+                    <div class="community-tabs">
+                        <button class="tab-btn active" data-tab="discussions">Discussions</button>
+                        <button class="tab-btn" data-tab="experts">Expert Q&A</button>
+                        <button class="tab-btn" data-tab="alerts">Local Alerts</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="discussions">
+                        <div class="discussion-list">
+                            <div class="discussion-item">
+                                <div class="discussion-header">
+                                    <h4>Yellow rust problem in wheat</h4>
+                                    <span class="discussion-meta">Ram Kumar, Punjab • 2 hours ago</span>
+                                </div>
+                                <p>My wheat crop is showing yellow spots on leaves. Need urgent advice for treatment.</p>
+                                <div class="discussion-footer">
+                                    <span class="replies">5 replies</span>
+                                    <span class="crop-tag">Wheat</span>
+                                </div>
+                            </div>
+                            
+                            <div class="discussion-item">
+                                <div class="discussion-header">
+                                    <h4>Best time for cotton sowing in Maharashtra</h4>
+                                    <span class="discussion-meta">Priya Sharma, Maharashtra • 1 day ago</span>
+                                </div>
+                                <p>When is the optimal time to sow cotton in Maharashtra this season?</p>
+                                <div class="discussion-footer">
+                                    <span class="replies">12 replies</span>
+                                    <span class="crop-tag">Cotton</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="experts" style="display: none;">
+                        <div class="expert-list">
+                            <div class="expert-card">
+                                <div class="expert-info">
+                                    <h4>Dr. Arvind Singh</h4>
+                                    <span class="expert-specialization">Plant Pathology</span>
+                                    <div class="expert-rating">⭐ 4.8/5</div>
+                                </div>
+                                <p>"Use integrated pest management for sustainable farming. Combine biological, cultural, and chemical controls for best results."</p>
+                            </div>
+                            
+                            <div class="expert-card">
+                                <div class="expert-info">
+                                    <h4>Prof. Sunita Patel</h4>
+                                    <span class="expert-specialization">Soil Science</span>
+                                    <div class="expert-rating">⭐ 4.9/5</div>
+                                </div>
+                                <p>"Regular soil testing improves crop productivity by 20-30%. Test your soil every 2-3 years for optimal results."</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="alerts" style="display: none;">
+                        <div class="alert-list">
+                            <div class="alert-item warning">
+                                <div class="alert-header">
+                                    <h4>🌧️ Heavy Rainfall Alert</h4>
+                                    <span class="alert-time">2 hours ago</span>
+                                </div>
+                                <p>Heavy rainfall expected in Punjab region. Take preventive measures for standing crops.</p>
+                                <div class="alert-region">Affected: Punjab, Haryana</div>
+                            </div>
+                            
+                            <div class="alert-item danger">
+                                <div class="alert-header">
+                                    <h4>🐛 Pest Outbreak Alert</h4>
+                                    <span class="alert-time">6 hours ago</span>
+                                </div>
+                                <p>Brown planthopper infestation reported in rice fields. Monitor your crops closely.</p>
+                                <div class="alert-region">Affected: West Bengal, Odisha</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Intelligence Section -->
+        <section id="market-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>📈 Market Intelligence</h2>
+                    <p>Real-time prices, trends, and market forecasts</p>
+                </div>
+                
+                <div class="market-content">
+                    <div class="price-overview">
+                        <div class="price-cards">
+                            <div class="price-card">
+                                <h4>Rice</h4>
+                                <div class="price-value">₹2,650 <span class="price-unit">/quintal</span></div>
+                                <div class="price-trend positive">↗ +2.5%</div>
+                                <div class="price-msp">MSP: ₹2,300</div>
+                            </div>
+                            
+                            <div class="price-card">
+                                <h4>Wheat</h4>
+                                <div class="price-value">₹2,350 <span class="price-unit">/quintal</span></div>
+                                <div class="price-trend positive">↗ +1.8%</div>
+                                <div class="price-msp">MSP: ₹2,125</div>
+                            </div>
+                            
+                            <div class="price-card">
+                                <h4>Cotton</h4>
+                                <div class="price-value">₹6,800 <span class="price-unit">/quintal</span></div>
+                                <div class="price-trend negative">↘ -0.5%</div>
+                                <div class="price-msp">MSP: ₹6,080</div>
+                            </div>
+                            
+                            <div class="price-card">
+                                <h4>Sugarcane</h4>
+                                <div class="price-value">₹350 <span class="price-unit">/quintal</span></div>
+                                <div class="price-trend neutral">→ 0.0%</div>
+                                <div class="price-msp">FRP: ₹315</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="market-analysis">
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <h4>📊 Price Forecast</h4>
+                                <div class="forecast-item">
+                                    <span>Rice:</span>
+                                    <span class="forecast-positive">Expected to rise 3-5% next month</span>
+                                </div>
+                                <div class="forecast-item">
+                                    <span>Wheat:</span>
+                                    <span class="forecast-stable">Stable prices expected</span>
+                                </div>
+                                <div class="forecast-item">
+                                    <span>Cotton:</span>
+                                    <span class="forecast-volatile">Seasonal fluctuations likely</span>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-card">
+                                <h4>🎯 Best Selling Times</h4>
+                                <div class="timing-item">
+                                    <span>Rice:</span>
+                                    <span>October-November (Post-harvest)</span>
+                                </div>
+                                <div class="timing-item">
+                                    <span>Wheat:</span>
+                                    <span>April-May (Harvest season)</span>
+                                </div>
+                                <div class="timing-item">
+                                    <span>Cotton:</span>
+                                    <span>December-January (Peak demand)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-card">
+                                <h4>💰 Profit Margins</h4>
+                                <div class="margin-item">
+                                    <span>Rice:</span>
+                                    <span class="margin-good">15.2% margin</span>
+                                </div>
+                                <div class="margin-item">
+                                    <span>Wheat:</span>
+                                    <span class="margin-average">10.6% margin</span>
+                                </div>
+                                <div class="margin-item">
+                                    <span>Cotton:</span>
+                                    <span class="margin-good">11.8% margin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="market-chart">
+                        <h4>Price Trends (Last 6 Months)</h4>
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financial Tools Section -->
+        <section id="financial-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>💰 Financial Planning & Optimization</h2>
+                    <p>Track costs, analyze profitability, and optimize resources</p>
+                </div>
+                
+                <div class="financial-content">
+                    <div class="financial-grid">
+                        <div class="financial-card">
+                            <h4>📊 Cost Analysis</h4>
+                            <div class="cost-breakdown">
+                                <div class="cost-item">
+                                    <span>Seeds:</span>
+                                    <span>₹12,000</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span>Fertilizers:</span>
+                                    <span>₹18,000</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span>Pesticides:</span>
+                                    <span>₹8,500</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span>Labor:</span>
+                                    <span>₹15,000</span>
+                                </div>
+                                <div class="cost-total">
+                                    <strong>Total: ₹53,500</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="financial-card">
+                            <h4>💡 Resource Optimization</h4>
+                            <div class="optimization-list">
+                                <div class="optimization-item">
+                                    <span>Water:</span>
+                                    <span class="savings-positive">15.3% savings possible</span>
+                                </div>
+                                <div class="optimization-item">
+                                    <span>Fertilizer:</span>
+                                    <span class="savings-positive">8.3% savings possible</span>
+                                </div>
+                                <div class="optimization-item">
+                                    <span>Pesticide:</span>
+                                    <span class="savings-positive">14.3% savings possible</span>
+                                </div>
+                                <div class="total-savings">
+                                    <strong>Total Savings: ₹4,850</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="financial-card">
+                            <h4>🏦 Government Schemes</h4>
+                            <div class="scheme-list">
+                                <div class="scheme-item">
+                                    <strong>PM-KISAN:</strong>
+                                    <p>₹6,000 per year direct income support</p>
+                                </div>
+                                <div class="scheme-item">
+                                    <strong>Crop Insurance:</strong>
+                                    <p>Premium: ₹2,500 | Coverage: ₹75,000</p>
+                                </div>
+                                <div class="scheme-item">
+                                    <strong>Soil Health Card:</strong>
+                                    <p>Free soil testing and recommendations</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="financial-card">
+                            <h4>📈 Profitability Forecast</h4>
+                            <div class="profit-analysis">
+                                <div class="profit-item">
+                                    <span>Expected Revenue:</span>
+                                    <span>₹1,12,500</span>
+                                </div>
+                                <div class="profit-item">
+                                    <span>Total Costs:</span>
+                                    <span>₹53,500</span>
+                                </div>
+                                <div class="profit-item">
+                                    <span>Net Profit:</span>
+                                    <span class="profit-positive">₹59,000</span>
+                                </div>
+                                <div class="profit-margin">
+                                    <strong>Profit Margin: 52.4%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-chart">
+                        <h4>Monthly Cash Flow Projection</h4>
+                        <canvas id="cashFlowChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-section="homepage">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label" data-translate="home">Home</span>
+        </button>
+        <button class="nav-item" data-section="location-section">
+            <span class="nav-icon">📍</span>
+            <span class="nav-label" data-translate="location">Location</span>
+        </button>
+        <button class="nav-item" data-section="prediction-section">
+            <span class="nav-icon">🌾</span>
+            <span class="nav-label" data-translate="predict">Predict</span>
+        </button>
+        <button class="nav-item" data-section="disease-section">
+            <span class="nav-icon">🔬</span>
+            <span class="nav-label" data-translate="diseases">Diseases</span>
+        </button>
+        <button class="nav-item" data-section="community-section">
+            <span class="nav-icon">👥</span>
+            <span class="nav-label" data-translate="community">Community</span>
+        </button>
+        <button class="nav-item" data-section="market-section">
+            <span class="nav-icon">📈</span>
+            <span class="nav-label" data-translate="market">Market</span>
+        </button>
+        <button class="nav-item" data-section="financial-section">
+            <span class="nav-icon">💰</span>
+            <span class="nav-label" data-translate="finance">Finance</span>
+        </button>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Processing...</h3>
+            <p id="loadingMessage">Analyzing your data with AI models...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

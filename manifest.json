@@ -1,0 +1,49 @@
+{
+  "name": "agriai-platform",
+  "version": "2.0.0",
+  "description": "AI-powered crop yield prediction and farming optimization platform for Indian farmers",
+  "homepage": "https://your-domain.vercel.app",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/4ade80/ffffff?text=🌾",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/4ade80/ffffff?text=🌾",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1d7480",
+  "background_color": "#fcfcf9",
+  "categories": ["agriculture", "productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Crop Prediction",
+      "short_name": "Predict",
+      "description": "Quick access to crop yield prediction",
+      "url": "/?section=prediction",
+      "icons": [
+        {
+          "src": "https://via.placeholder.com/96x96/4ade80/ffffff?text=🌾",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Disease Detection", 
+      "short_name": "Diseases",
+      "description": "Plant disease identification",
+      "url": "/?section=diseases",
+      "icons": [
+        {
+          "src": "https://via.placeholder.com/96x96/ef4444/ffffff?text=🔬",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}
